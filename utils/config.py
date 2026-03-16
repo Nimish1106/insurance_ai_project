@@ -5,6 +5,11 @@ Central configuration file for thresholds, constants, keywords,
 and default values used across every module in the project.
 """
 
+# Currency Configuration
+CURRENCY_SYMBOL = "₹"
+CURRENCY_NAME = "INR"
+CURRENCY_LOCALE = "en_IN"  # for Indian number formatting (10,00,000)
+
 # ──────────────────────────────────────────────
 # Risk Score Thresholds
 # ──────────────────────────────────────────────
@@ -31,7 +36,7 @@ RISK_SCORE_RULES = {
     "pre_existing":    3,
 
     # Dependents
-    "dependents_threshold": 1,   # if dependents > this value → add points
+    "dependents_threshold": 1,
     "dependents_points":    1,
 
     # Gender-based actuarial adjustment (simplified)
@@ -118,20 +123,11 @@ KEYWORD_SEVERITY = {
 # ──────────────────────────────────────────────
 # LLM Configuration (Groq)
 # ──────────────────────────────────────────────
-# Available Groq models (pick one):
-#   "llama-3.3-70b-versatile"     → best quality, 128k context
-#   "llama-3.1-70b-versatile"     → great quality, 128k context
-#   "llama-3.1-8b-instant"        → fastest, good for simple tasks
-#   "mixtral-8x7b-32768"          → strong reasoning, 32k context
-#   "gemma2-9b-it"                → Google's model, 8k context
-
 LLM_MODEL = "llama-3.3-70b-versatile"
 LLM_MAX_TOKENS = 4096
-LLM_TEMPERATURE = 0.3          # low temp for analytical tasks
-
-# Groq-specific settings
-GROQ_API_BASE = "https://api.groq.com/openai/v1"  # for reference only
-GROQ_REQUEST_TIMEOUT = 60      # seconds
+LLM_TEMPERATURE = 0.3
+GROQ_API_BASE = "https://api.groq.com/openai/v1"
+GROQ_REQUEST_TIMEOUT = 60
 
 # ──────────────────────────────────────────────
 # Pre-existing Disease Options (for UI dropdown)

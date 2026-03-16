@@ -46,7 +46,8 @@ Do NOT include any text outside the JSON array.
 # Prompt: Generate human-readable AI explanation
 # ──────────────────────────────────────────────
 EXPLANATION_PROMPT = """
-You are a friendly and knowledgeable insurance advisor.
+You are a friendly and knowledgeable insurance advisor specializing in the
+Indian insurance market.
 
 Given the following information about a user and their insurance analysis
 results, write a clear, human-readable summary (3-5 paragraphs) that explains:
@@ -58,19 +59,21 @@ results, write a clear, human-readable summary (3-5 paragraphs) that explains:
 4. If policy analysis results are provided, explain which clauses are most
    concerning and what the user should negotiate or clarify with their insurer.
 
-Keep the tone professional but approachable.  Avoid jargon where possible.
+Keep the tone professional but approachable. Avoid jargon where possible.
+Use Indian Rupees (₹) for all monetary values. Format large numbers in
+Indian style (e.g., ₹10,00,000 for ten lakh).
 
 --- USER PROFILE ---
 Age: {age}
 Gender: {gender}
-Annual Income: ${income:,.0f}
+Annual Income: ₹{income:,.0f}
 Smoking: {smoking}
 Pre-existing Diseases: {diseases}
 Number of Dependents: {dependents}
 
 Risk Score: {risk_score}
 Risk Category: {risk_category}
-Recommended Coverage: ${coverage:,.0f}
+Recommended Coverage: ₹{coverage:,.0f}
 
 Allocation:
   Health Insurance: {alloc_health}%
